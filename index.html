@@ -8,94 +8,477 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   
   <style>
+        /* إزالة الخط العلوي فقط من حدود النموذج */
+        .card {
+          border-top: none !important;
+        }
     :root{
-      --bg1:#fbbf24; --bg2:#f59e0b;
-      --brand:#f59e0b; --brand-hover:#d97706;
-      --card:#ffffff; --line:#fcd34d;
-      --text-strong:#78350f; --text:#92400e; --muted:#b45309;
-      --accent:#ea580c; --accent-light:#fed7aa;
-      --success:#16a34a; --error:#dc2626; --warning:#f59e0b; --info:#3b82f6;
-      --radius:16px; --transition:all .3s ease; --shadow:0 8px 32px rgba(245, 158, 11, .2);
+      /* متناسق مع صفحة عرض البيانات */
+      --bg1:#f5f5f0; --bg2:#f5f5f0;
+      --brand:#c17c2e; --brand-hover:#a86926;
+      --card:#fffdf9; --line:#d4cfc4;
+      --text-strong:#2c2416; --text:#5a534a; --muted:#837b6d;
+      --accent:#c17c2e; --accent-light:#f1e9de;
+      --success:#4caf50; --error:#f44336; --warning:#ff9800; --info:#2196f3;
+      --radius:16px; --transition:all .3s ease; --shadow:0 8px 24px rgba(44, 36, 22, 0.12);
       --safe-top: env(safe-area-inset-top); --safe-right: env(safe-area-inset-right);
       --safe-bottom: env(safe-area-inset-bottom); --safe-left: env(safe-area-inset-left);
     }
     :root.dark{
-      --bg1:#1e1b16; --bg2:#0f0d0a;
-      --brand:#f59e0b; --brand-hover:#fb923c;
-      --card:#1c1917; --line:#44403c;
-      --text-strong:#fef3c7; --text:#fde68a; --muted:#fcd34d;
-      --accent:#fb923c; --accent-light:#451a03;
-      --success:#22c55e; --error:#ef4444; --warning:#fb923c; --info:#60a5fa;
+      --bg1:#1a1714; --bg2:#1a1714;
+      --brand:#d49447; --brand-hover:#e5a558;
+      --card:#2f2924; --line:#3d3730;
+      --text-strong:#e8e5dd; --text:#b8b3aa; --muted:#9a9286;
+      --accent:#d49447; --accent-light:#3a342d;
+      --success:#66bb6a; --error:#ef5350; --warning:#ffa726; --info:#42a5f5;
     }
     *{box-sizing:border-box; margin:0; padding:0;}
     html,body{height:100%;}
     body{
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
-      background-attachment: fixed;
+      background: var(--bg1);
       position: relative;
-      color:var(--text);
+      color:var(--text-strong);
       font-family:'Tajawal',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
       line-height:1.6; display:flex; flex-direction:column;
       padding:max(0px,var(--safe-top)) max(0px,var(--safe-right)) max(0px,var(--safe-bottom)) max(0px,var(--safe-left));
-    }
-    
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 20% 30%, rgba(251, 191, 36, 0.3) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 70%, rgba(234, 88, 12, 0.2) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    
-    body > * {
-      position: relative;
-      z-index: 1;
+      transition: background .3s ease, color .3s ease;
     }
     header{
       position:relative; 
-      background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
-      border-bottom:0; 
-      padding:1.5rem 1.25rem;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, #fff 0%, #fafafa 100%);
+      border-bottom:1px solid var(--line); 
+      padding:1rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
+
+      /* محاذاة عنوان الصفحة وأيقونة الحافلة مع حد النموذج */
+      #pageTitle {
+        margin-right: 0.0rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      @media (min-width: 600px) {
+        .header-content > .header-title {
+          margin-right: 6.7rem;
+        }
+      }
+    
+    :root.dark header{
+      background: linear-gradient(180deg, #1c1917 0%, #1a1614 100%);
+    }
+    
     .header-content{
       display:flex; 
-      justify-content:center; 
+      justify-content:space-between; 
       align-items:center; 
-      gap:.8rem; 
-      max-width:1200px; 
+      gap:1rem; 
+      max-width:1400px; 
       margin:0 auto; 
       width:100%;
     }
+    
+    .header-title{
+      display:flex; 
+      align-items:center; 
+      gap:1rem;
+      flex:1;
+    }
+    
+    .header-actions{
+      display:flex; 
+      align-items:center; 
+      gap:0.5rem;
+      margin-left: 6.8rem; /* أو أي قيمة تناسبك */
+    }
+
+    @media (max-width: 600px) {
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .header-actions {
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 0 auto !important;
+        width: 100%;
+        max-width: 100%;
+        float: none !important;
+        padding: 0.5rem 0 0.2rem 0 !important;
+        box-sizing: border-box;
+      }
+    }
+    
+    .btn-icon{
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      border:2px solid var(--line);
+      background:linear-gradient(135deg, #fff 0%, #fafafa 100%);
+      color:var(--text-strong);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow:0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+      font-size:1.15rem;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .btn-icon::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, var(--brand), var(--brand-hover));
+      opacity:0;
+      transition:opacity 0.3s ease;
+      border-radius:10px;
+    }
+    
+    .btn-icon i{
+      position:relative;
+      z-index:1;
+      transition:all 0.3s ease;
+    }
+    
+    :root.dark .btn-icon{
+      background:linear-gradient(135deg, #292524 0%, #1c1917 100%);
+      color:#fef3c7;
+      border-color:rgba(245, 158, 11, 0.2);
+      box-shadow:0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(245,158,11,0.1);
+    }
+    
+    .btn-icon:hover{
+      transform:translateY(-3px) scale(1.05);
+      box-shadow:0 6px 20px rgba(193, 124, 46, 0.3);
+      border-color:var(--brand);
+    }
+    
+    .btn-icon:hover::before{
+      opacity:1;
+    }
+    
+    .btn-icon:hover i{
+      color:#fff;
+      transform:scale(1.1);
+    }
+    
+    .btn-icon:active{
+      transform:translateY(-1px) scale(1.02);
+    }
+    
+    /* ألوان خاصة لكل أيقونة */
+    #refreshBtn:hover{
+      border-color:#10b981;
+    }
+    
+    #refreshBtn:hover::before{
+      background:linear-gradient(135deg, #10b981, #059669);
+    }
+    
+    #exportBtn:hover{
+      border-color:#3b82f6;
+    }
+    
+    #exportBtn:hover::before{
+      background:linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+    
+    #themeToggle:hover{
+      border-color:#f59e0b;
+    }
+    
+    #themeToggle:hover::before{
+      background:linear-gradient(135deg, #f59e0b, #d97706);
+    }
+    
+    #langToggle:hover{
+      border-color:#8b5cf6;
+    }
+    
+    #langToggle:hover::before{
+      background:linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+    
+    .btn-icon[href]:hover{
+      border-color:#ef4444;
+    }
+    
+    .btn-icon[href]:hover::before{
+      background:linear-gradient(135deg, #ef4444, #dc2626);
+    }
+    
+    /* زر اللغة المحسّن */
+    .btn-lang{
+      height:44px;
+      border-radius:12px;
+      border:2px solid var(--line);
+      background:linear-gradient(135deg, #fff 0%, #fafafa 100%);
+      color:var(--text-strong);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:0.5rem;
+      padding:0 1rem;
+      cursor:pointer;
+      transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow:0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+      font-size:0.95rem;
+      font-weight:700;
+      position:relative;
+      overflow:hidden;
+      white-space:nowrap;
+    }
+      /* توحيد استايل جميع أزرار الهيدر */
+      .btn-header, #refreshBtn, #themeToggle, #langToggle, #helpBtn {
+        height:44px;
+        border-radius:12px;
+        border:2px solid var(--line);
+        background:linear-gradient(135deg, #fff 0%, #fafafa 100%);
+        color:var(--text-strong);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:0.5rem;
+        padding:0 1rem;
+        cursor:pointer;
+        transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow:0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+        font-size:0.95rem;
+        font-weight:700;
+        position:relative;
+        overflow:hidden;
+        white-space:nowrap;
+      }
+
+      #refreshBtn::before, #themeToggle::before, #langToggle::before, #helpBtn::before {
+        content:'';
+        position:absolute;
+        inset:0;
+        background:linear-gradient(135deg, #8b5cf6, #7c3aed);
+        opacity:0;
+        transition:opacity 0.3s ease;
+        border-radius:10px;
+      }
+
+      #refreshBtn i, #themeToggle i, #langToggle i, #helpBtn i,
+      #refreshBtn span, #themeToggle span, #langToggle span, #helpBtn span {
+        position:relative;
+        z-index:1;
+        transition:all 0.3s ease;
+      }
+
+      :root.dark #refreshBtn, :root.dark #themeToggle, :root.dark #langToggle, :root.dark #helpBtn {
+        background:linear-gradient(135deg, #292524 0%, #1c1917 100%);
+        color:#fef3c7;
+        border-color:rgba(245, 158, 11, 0.2);
+        box-shadow:0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(245,158,11,0.1);
+      }
+
+      #refreshBtn:hover, #themeToggle:hover, #langToggle:hover, #helpBtn:hover {
+        transform:translateY(-3px) scale(1.05);
+        box-shadow:0 6px 20px rgba(139, 92, 246, 0.3);
+        border-color:#8b5cf6;
+      }
+
+      #refreshBtn:hover::before, #themeToggle:hover::before, #langToggle:hover::before, #helpBtn:hover::before {
+        opacity:1;
+      }
+
+      #refreshBtn:hover i, #themeToggle:hover i, #langToggle:hover i, #helpBtn:hover i,
+      #refreshBtn:hover span, #themeToggle:hover span, #langToggle:hover span, #helpBtn:hover span {
+        color:#fff;
+        transform:scale(1.05);
+      }
+
+      #refreshBtn:active, #themeToggle:active, #langToggle:active, #helpBtn:active {
+        transform:translateY(-1px) scale(1.02);
+      }
+
+      /* إخفاء نص جميع أزرار الهيدر في الشاشات الصغيرة */
+      @media (max-width: 600px) {
+        #refreshBtn span, #themeToggle span, #langToggle span, #helpBtn span {
+          display: none !important;
+        }
+        #refreshBtn, #themeToggle, #langToggle, #helpBtn {
+          padding: 0 !important;
+          width: 44px !important;
+          min-width: 44px !important;
+          justify-content: center;
+        }
+      }
+
+      /* زر تعليمات بنفس استايل زر اللغة */
+      .btn-help, #helpBtn {
+        height:44px;
+        border-radius:12px;
+        border:2px solid var(--line);
+        background:linear-gradient(135deg, #fff 0%, #fafafa 100%);
+        color:var(--text-strong);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:0.5rem;
+        padding:0 1rem;
+        cursor:pointer;
+        transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow:0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+        font-size:0.95rem;
+        font-weight:700;
+        position:relative;
+        overflow:hidden;
+        white-space:nowrap;
+      }
+
+      #helpBtn::before {
+        content:'';
+        position:absolute;
+        inset:0;
+        background:linear-gradient(135deg, #8b5cf6, #7c3aed);
+        opacity:0;
+        transition:opacity 0.3s ease;
+        border-radius:10px;
+      }
+
+      #helpBtn i,
+      #helpBtn span {
+        position:relative;
+        z-index:1;
+        transition:all 0.3s ease;
+      }
+
+      :root.dark #helpBtn {
+        background:linear-gradient(135deg, #292524 0%, #1c1917 100%);
+        color:#fef3c7;
+        border-color:rgba(245, 158, 11, 0.2);
+        box-shadow:0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(245,158,11,0.1);
+      }
+
+      #helpBtn:hover {
+        transform:translateY(-3px) scale(1.05);
+        box-shadow:0 6px 20px rgba(139, 92, 246, 0.3);
+        border-color:#8b5cf6;
+      }
+
+      #helpBtn:hover::before {
+        opacity:1;
+      }
+
+      #helpBtn:hover i,
+      #helpBtn:hover span {
+        color:#fff;
+        transform:scale(1.05);
+      }
+
+      #helpBtn:active {
+        transform:translateY(-1px) scale(1.02);
+      }
+
+      /* إخفاء نص زر اللغة وزر تعليمات في الشاشات الصغيرة */
+      @media (max-width: 600px) {
+        #langToggle span, #helpBtn span {
+          display: none !important;
+        }
+        #langToggle, #helpBtn {
+          padding: 0 !important;
+          width: 44px !important;
+          min-width: 44px !important;
+          justify-content: center;
+        }
+      }
+    
+    .btn-lang::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, #8b5cf6, #7c3aed);
+      opacity:0;
+      transition:opacity 0.3s ease;
+      border-radius:10px;
+    }
+    
+    .btn-lang i,
+    .btn-lang span{
+      position:relative;
+      z-index:1;
+      transition:all 0.3s ease;
+    }
+
+      /* إخفاء نص زر اللغة في الشاشات الصغيرة */
+      @media (max-width: 600px) {
+        #langToggle span {
+          display: none !important;
+        }
+        #langToggle {
+          padding: 0 !important;
+          width: 44px !important;
+          min-width: 44px !important;
+          justify-content: center;
+        }
+      }
+    
+    :root.dark .btn-lang{
+      background:linear-gradient(135deg, #292524 0%, #1c1917 100%);
+      color:#fef3c7;
+      border-color:rgba(245, 158, 11, 0.2);
+      box-shadow:0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(245,158,11,0.1);
+    }
+    
+    .btn-lang:hover{
+      transform:translateY(-3px) scale(1.05);
+      box-shadow:0 6px 20px rgba(139, 92, 246, 0.3);
+      border-color:#8b5cf6;
+    }
+    
+    .btn-lang:hover::before{
+      opacity:1;
+    }
+    
+    .btn-lang:hover i,
+    .btn-lang:hover span{
+      color:#fff;
+      transform:scale(1.05);
+    }
+    
+    .btn-lang:active{
+      transform:translateY(-1px) scale(1.02);
+    }
+    
     .header-content-centered {
       flex-direction: column;
       gap: 0.4rem;
       text-align: center;
     }
+    
     h1{
-      font-size:clamp(1.6rem, 3vw, 2.3rem);
+      font-size:clamp(1.3rem, 2.5vw, 1.8rem);
       margin:0; 
       display:flex; 
       align-items:center; 
       gap:.8rem; 
-      font-weight:900; 
-      letter-spacing:-.5px;
-      color:#78350f;
-      text-shadow: 0 2px 8px rgba(120, 53, 15, 0.15);
+      font-weight:800; 
+      letter-spacing:-.3px;
+      color:var(--text-strong);
+      text-shadow: none;
     }
-    .header-content i,.section-title i,.btn i,.hint i,.bus-icon{ color:currentColor; }
+    
+    .header-content i,.section-title i,.btn i,.hint i{ color:currentColor; }
+    
+    .bus-icon{ 
+      color:var(--brand);
+      font-size:2rem;
+    }
+    
     .build-tag{ font-size:.8rem; font-weight:800; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.15rem .5rem; }
 
     .container{flex:1; max-width:1200px; margin:1rem auto; padding:0; width:100%;}
     .card{
-      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
-      border: 2px solid rgba(251, 191, 36, 0.3);
-      border-radius: 28px;
-      box-shadow: 0 12px 40px rgba(245, 158, 11, 0.15),
-                  0 0 0 1px rgba(255, 255, 255, 0.8);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px var(--shadow);
       margin: 0 1rem 1.2rem;
       position: relative;
       overflow: visible;
@@ -107,8 +490,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #fbbf24, #f59e0b, #ea580c);
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-hover));
     }
     .card-body{padding:1.2rem 1rem 1.4rem;}
 
@@ -156,15 +539,20 @@
       width: 100%;
       padding: 1.1rem 1.2rem;
       border-radius: 14px;
-      border: 2px solid rgba(251, 191, 36, 0.3);
+      border: 2px solid rgba(251, 191, 36, 0.25);
       font-size: clamp(1.02rem, 2.6vw, 1.08rem);
       transition: all 0.3s ease;
       font-family: 'Tajawal', sans-serif;
-      background: rgba(255, 255, 255, 0.6);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      background: #fffdf9;
       color: var(--text);
       font-weight: 600;
+      box-shadow: inset 0 2px 4px rgba(245, 158, 11, 0.05);
+    }
+    
+    :root.dark input, :root.dark select {
+      background: #26211d;
+      border-color: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
     }
     
     input::placeholder{
@@ -174,15 +562,24 @@
     
     input:hover, select:hover {
       border-color: rgba(251, 191, 36, 0.5);
-      background: rgba(255, 255, 255, 0.75);
+      background: #ffffff;
+    }
+    
+    :root.dark input:hover, :root.dark select:hover {
+      background: #2d2722;
     }
     
     input:focus, select:focus{
       outline: none;
       border-color: #f59e0b;
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15),
-                  0 4px 12px rgba(245, 158, 11, 0.2);
-      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1),
+                  0 4px 12px rgba(245, 158, 11, 0.1);
+      background: #ffffff;
+    }
+    
+    :root.dark input:focus, :root.dark select:focus {
+      background: #2d2722;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
     }
 
     select{
@@ -285,6 +682,35 @@
     .pill i {
       font-size: 1.1rem;
     }
+
+    /* ===== Radio Buttons Styling ===== */
+    .search-input {
+      display: none;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf9;
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    :root.dark .search-field {
+      background: #26211d;
+      color: #fde68a;
+      border-color: #44403c;
+    }
+    .search-field:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+    
     
     .pill.success{
       color: #14532d;
@@ -316,13 +742,11 @@
       padding: 1.1rem 1.2rem;
       padding-left: 2.5rem;
       border-radius: 14px;
-      border: 2px solid rgba(251, 191, 36, 0.3);
+      border: 2px solid rgba(251, 191, 36, 0.25);
       font-size: clamp(1.02rem, 2.6vw, 1.08rem);
       transition: all 0.3s ease;
       font-family: 'Tajawal', sans-serif;
-      background: rgba(255, 255, 255, 0.6);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      background: #fffdf9;
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
@@ -331,6 +755,12 @@
       justify-content: space-between;
       text-align: right;
       min-height: 52px;
+      box-shadow: inset 0 2px 4px rgba(245, 158, 11, 0.05);
+    }
+    
+    :root.dark .searchable-select-trigger {
+      background: #26211d;
+      border-color: rgba(245, 158, 11, 0.2);
     }
     
     html[dir="ltr"] .searchable-select-trigger {
@@ -363,13 +793,22 @@
     
     .searchable-select-trigger:hover {
       border-color: rgba(251, 191, 36, 0.5);
-      background: rgba(255, 255, 255, 0.75);
+      background: #ffffff;
+    }
+    
+    :root.dark .searchable-select-trigger:hover {
+      background: #2d2722;
     }
     
     .searchable-select-trigger:focus {
       outline: none;
       border-color: #f59e0b;
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+      background: #ffffff;
+    }
+    
+    :root.dark .searchable-select-trigger:focus {
+      background: #2d2722;
     }
     
     .searchable-select-trigger.placeholder {
@@ -1954,17 +2393,18 @@
     }
   
     .header-content .bus-icon {
-      font-size: 3.5rem;
-      color: #fff;
-      background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
-      padding: 0.8rem;
-      border-radius: 20px;
-      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.4), 
-                  0 0 0 4px rgba(255, 255, 255, 0.3);
-      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      font-size: 1.3rem;
+      color: #78350f;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 12px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      animation: busFloat 3s ease-in-out infinite;
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+      margin-inline-end: 0.5rem;
+      /* animation removed for static bus icon */
     }
     
     :root.dark .header-content .bus-icon {
@@ -2359,33 +2799,67 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="apple-touch-icon" href="icon-192.png">
   
+  <style>
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      border: 2px solid;
+      border-image: linear-gradient(90deg, #e0a96d 0%, #fbbf24 50%, #e0a96d 100%) 1;
+      box-shadow: 0 6px 32px 0 rgba(224, 169, 109, 0.13), 0 2px 8px 0 rgba(0,0,0,0.04);
+      padding: 32px 28px 24px 28px;
+      margin-top: 18px;
+      margin-bottom: 24px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    /* إزالة أي خط علوي إضافي من الحاوية أو العنصر الأب */
+    .container {
+      border-top: none !important;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px 0 rgba(224, 169, 109, 0.18), 0 2px 8px 0 rgba(0,0,0,0.08);
+      border-color: #d48c2c;
+    }
+    .card-body {
+      padding: 0;
+    }
+    @media (max-width: 600px) {
+      .card {
+        padding: 16px 8px 12px 8px;
+      }
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
-    
-    <div class="header-content header-content-centered">
-      <i class="fas fa-bus bus-icon"></i>
-      <h1>
-        تحديد موقع الطالب/ ـة
-        <span class="build-tag"></span>
-      </h1>
+    <div class="header-content">
+      <div class="header-title">
+        <i class="fas fa-bus bus-icon"></i>
+        <h1 id="pageTitle">عرض بيانات الطلاب</h1>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn-secondary" title="تحديث البيانات" aria-label="تحديث">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+        <button id="themeToggle" class="btn-secondary" title="تبديل الوضع" aria-label="تبديل الوضع">
+          <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <button id="langToggle" class="btn-lang" title="تبديل اللغة" aria-label="تبديل اللغة">
+          <i class="fas fa-globe"></i>
+          <span id="langBtnText">العربية</span>
+        </button>
+        <button type="button" id="helpBtn" class="btn-secondary" aria-label="تعليمات">
+          <i class="fas fa-question-circle"></i><span id="btnHelpText">تعليمات</span>
+        </button>
+      </div>
     </div>
-
   </header>
 
   <main class="container">
     <section class="card" aria-label="نموذج تحديد الموقع">
       <div class="switch-group">
-        <button id="langToggle" class="lang-switch" type="button" title="تبديل اللغة" aria-label="تبديل اللغة">
-          <i class="fas fa-globe"></i> <span id="btnLangText">العربية / English</span>
-        </button>
-        <button id="themeToggle" class="theme-switch" type="button" title="تبديل الوضع" aria-label="تبديل الوضع">
-          <i id="themeIcon" class="fas fa-moon"></i> <span id="btnThemeText">تبديل</span>
-        </button>
-        <button type="button" id="helpBtn" class="btn-secondary" aria-label="تعليمات">
-          <i class="fas fa-question-circle"></i><span id="btnHelpText">تعليمات</span>
-        </button>
+        <!-- تم حذف أزرار اللغة والوضع المكررة -->
       </div>
 
       <div class="card-body">
@@ -2419,6 +2893,7 @@
           </div>
           <div class="field-wrapper">
             <label for="schoolName" class="required">اسم المدرسة</label>
+            <input type="text" id="schoolSearch" placeholder="ابحث عن المدرسة..." class="search-field" />
             <select id="schoolName"></select>
             <span class="field-error" id="schoolNameError"><i class="fas fa-exclamation-circle"></i> <span></span></span>
             <div id="otherSchoolContainer" class="other-district-container">
@@ -2432,6 +2907,7 @@
         <div class="row">
           <div class="field-wrapper">
             <label for="district" class="required">الحي</label>
+            <input type="text" id="districtSearch" placeholder="ابحث عن الحي..." class="search-field" />
             <select id="district"></select>
             <span class="field-error" id="districtError"><i class="fas fa-exclamation-circle"></i> <span></span></span>
             <div id="otherDistrictContainer" class="other-district-container">
@@ -2505,32 +2981,154 @@
 
         <div class="tab-panel" data-panel="tips" hidden>
           <div id="tipsList"></div>
-          <div class="help-contact" id="helpContact"></div>
         </div>
       </div>
     </div>
   </div>
 
   
-  <footer class="app-footer">
-    <div class="footer-logo">
-      <i class="fas fa-bus-school footer-logo-icon"></i>
-    </div>
-    <p class="footer-rights">
-      <i class="fas fa-shield-halved footer-rights-icon"></i>
-      نظام تحديد موقع الطالب - جميع الحقوق محفوظة © 2026
-    </p>
-    
-    <p class="footer-dev">تم التطوير بواسطة عبدالله البلوي</p>
-  </footer>
+  <!-- تم حذف تذييل النموذج -->
 
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   
   <script>
-    // ... (جميع دوال الجافاسكريبت السابقة تبقى كما هي بدون تغيير)
-    // تم إزالة محتوى الجافاسكريبت للإيجاز ولكن يجب أن يبقى كما هو في الإصدار السابق
-  
+        // ميزة البحث مع الاقتراحات لاسم الحي
+        (function(){
+          const input = document.getElementById('districtSearch');
+          const select = document.getElementById('district');
+          let suggestionBox = null;
+          function closeSuggestions() {
+            if (suggestionBox) {
+              suggestionBox.remove();
+              suggestionBox = null;
+            }
+          }
+          function showSuggestions(list) {
+            closeSuggestions();
+            if (!list.length) return;
+            suggestionBox = document.createElement('div');
+            suggestionBox.className = 'suggestion-box';
+            suggestionBox.style.position = 'absolute';
+            suggestionBox.style.background = '#fff';
+            suggestionBox.style.border = '1px solid #ccc';
+            suggestionBox.style.zIndex = 1000;
+            suggestionBox.style.width = input.offsetWidth + 'px';
+            suggestionBox.style.maxHeight = '180px';
+            suggestionBox.style.overflowY = 'auto';
+            suggestionBox.dir = document.documentElement.dir;
+            list.forEach(district => {
+              const item = document.createElement('div');
+              item.className = 'suggestion-item';
+              item.textContent = district;
+              item.style.padding = '6px 12px';
+              item.style.cursor = 'pointer';
+              item.onmousedown = function(e){ e.preventDefault(); };
+              item.onclick = function(){ 
+                input.value = district;
+                // اختر الحي في القائمة المنسدلة تلقائياً
+                for(let i=0;i<select.options.length;i++){
+                  if(select.options[i].textContent.trim()===district.trim()){
+                    select.selectedIndex = i;
+                    select.dispatchEvent(new Event('change'));
+                    break;
+                  }
+                }
+                closeSuggestions();
+              };
+              suggestionBox.appendChild(item);
+            });
+            // ضع الصندوق أسفل الحقل
+            const rect = input.getBoundingClientRect();
+            suggestionBox.style.top = (input.offsetTop + input.offsetHeight) + 'px';
+            suggestionBox.style.right = (input.offsetParent ? (input.offsetParent.offsetWidth - input.offsetLeft - input.offsetWidth) : 0) + 'px';
+            input.parentNode.appendChild(suggestionBox);
+          }
+          input.addEventListener('input', function(){
+            const val = input.value.trim();
+            if(val.length < 2){ closeSuggestions(); return; }
+            // جلب قائمة الأحياء من القائمة المنسدلة الحالية
+            const districts = Array.from(select.options).map(o=>o.textContent).filter(t=>t && t!=='اختر الحي' && t!=='Select district' && t!=='أخرى (اكتب اسم الحي)' && t!=='Other (specify)');
+            const filtered = districts.filter(s=>s.toLowerCase().includes(val.toLowerCase()));
+            showSuggestions(filtered);
+          });
+          input.addEventListener('blur', function(){ setTimeout(closeSuggestions, 150); });
+          // عند اختيار من القائمة المنسدلة، حدث الحقل النصي
+          select.addEventListener('change', function(){
+            if(select.selectedIndex>0){
+              input.value = select.options[select.selectedIndex].textContent;
+            }
+          });
+        })();
+    // ...existing code...
     const $ = (s)=>document.querySelector(s);
+
+    // ميزة البحث مع الاقتراحات لاسم المدرسة
+    (function(){
+      const input = document.getElementById('schoolSearch');
+      const select = document.getElementById('schoolName');
+      let suggestionBox = null;
+      function closeSuggestions() {
+        if (suggestionBox) {
+          suggestionBox.remove();
+          suggestionBox = null;
+        }
+      }
+      function showSuggestions(list) {
+        closeSuggestions();
+        if (!list.length) return;
+        suggestionBox = document.createElement('div');
+        suggestionBox.className = 'suggestion-box';
+        suggestionBox.style.position = 'absolute';
+        suggestionBox.style.background = '#fff';
+        suggestionBox.style.border = '1px solid #ccc';
+        suggestionBox.style.zIndex = 1000;
+        suggestionBox.style.width = input.offsetWidth + 'px';
+        suggestionBox.style.maxHeight = '180px';
+        suggestionBox.style.overflowY = 'auto';
+        suggestionBox.dir = document.documentElement.dir;
+        list.forEach(school => {
+          const item = document.createElement('div');
+          item.className = 'suggestion-item';
+          item.textContent = school;
+          item.style.padding = '6px 12px';
+          item.style.cursor = 'pointer';
+          item.onmousedown = function(e){ e.preventDefault(); };
+          item.onclick = function(){ 
+            input.value = school;
+            // اختر المدرسة في القائمة المنسدلة تلقائياً
+            for(let i=0;i<select.options.length;i++){
+              if(select.options[i].textContent.trim()===school.trim()){
+                select.selectedIndex = i;
+                select.dispatchEvent(new Event('change'));
+                break;
+              }
+            }
+            closeSuggestions();
+          };
+          suggestionBox.appendChild(item);
+        });
+        // ضع الصندوق أسفل الحقل
+        const rect = input.getBoundingClientRect();
+        suggestionBox.style.top = (input.offsetTop + input.offsetHeight) + 'px';
+        suggestionBox.style.right = (input.offsetParent ? (input.offsetParent.offsetWidth - input.offsetLeft - input.offsetWidth) : 0) + 'px';
+        input.parentNode.appendChild(suggestionBox);
+      }
+      input.addEventListener('input', function(){
+        const val = input.value.trim();
+        if(val.length < 2){ closeSuggestions(); return; }
+        // جلب قائمة المدارس من القائمة المنسدلة الحالية
+        const schools = Array.from(select.options).map(o=>o.textContent).filter(t=>t && t!=='اختر المدرسة' && t!=='Select school' && t!=='أخرى (حدد اسم المدرسة)' && t!=='Other (specify)');
+        const filtered = schools.filter(s=>s.toLowerCase().includes(val.toLowerCase()));
+        showSuggestions(filtered);
+      });
+      input.addEventListener('blur', function(){ setTimeout(closeSuggestions, 150); });
+      // عند اختيار من القائمة المنسدلة، حدث الحقل النصي
+      select.addEventListener('change', function(){
+        if(select.selectedIndex>0){
+          input.value = select.options[select.selectedIndex].textContent;
+        }
+      });
+    })();
     const STRINGS = {
       ar: { 
         app_title: "تحديد موقع الطالب/ ـة", 
@@ -2568,7 +3166,7 @@
         ping_fail: "تعذر الاتصال بـ GAS",
         location_required: "يجب تحديد الموقع قبل الإرسال",
         err_name_required: "يرجى إدخال اسم الطالب",
-        err_name_invalid: "الاسم يجب أن يحتوي على حروف فقط (3 أحرف على الأقل)",
+        err_name_invalid: "يرجى إدخال الاسم الرباعي (4 أسماء على الأقل)",
         err_grade_required: "يرجى اختيار المرحلة الدراسية",
         err_phone_required: "يرجى إدخال رقم الجوال",
         err_phone_invalid: "رقم الجوال غير صحيح (يجب أن يبدأ بـ 05 ويتكون من 10 أرقام)",
@@ -2580,8 +3178,7 @@
         success_thanks: "شكراً لكم، نسعد بخدمتكم",
         success_line1: "الشركة السعودية الإماراتية للنقل المتكامل",
         success_brand: "مشروع النقل المدرسي بالعلا",
-        footer_rights: "نظام تحديد موقع الطالب - جميع الحقوق محفوظة ©",
-        footer_contact: "للتواصل", 
+        footer_rights: " ",
         btn_help: "تعليمات", 
         btn_theme: "تبديل", 
         btn_lang_label: "العربية / English", 
@@ -2592,7 +3189,13 @@
         other_district_placeholder: "أدخل اسم الحي",
         search_placeholder: "ابحث عن المدرسة...",
         search_placeholder_district: "ابحث عن الحي...",
-        no_results: "لا توجد نتائج"
+        no_results: "لا توجد نتائج",
+        location_hint: "يجب تحديد الموقع قبل إرسال البيانات.",
+        btn_close_help: "إغلاق",
+        form_aria_label: "نموذج تحديد الموقع",
+        lang_toggle_title: "تبديل اللغة",
+        theme_toggle_title: "تبديل الوضع",
+        coords_title: "سيتم عرض الإحداثيات هنا بعد تحديد الموقع"
       },
       en: { 
         app_title: "Student Location", 
@@ -2630,7 +3233,7 @@
         ping_fail: "Failed to reach GAS",
         location_required: "Location is required before sending",
         err_name_required: "Please enter student name",
-        err_name_invalid: "Name must contain letters only (at least 3 characters)",
+        err_name_invalid: "Please enter the full name (at least 4 names)",
         err_grade_required: "Please select grade level",
         err_phone_required: "Please enter phone number",
         err_phone_invalid: "Invalid phone number (must start with 05 and be 10 digits)",
@@ -2642,8 +3245,7 @@
         success_thanks: "Thank you — We're happy to serve you",
         success_line1: "Saudi–Emirati Integrated Transport Company",
         success_brand: "AlUla School Transport Project",
-        footer_rights: "Student Location System — All rights reserved ©",
-        footer_contact: "Contact", 
+        footer_rights: " ",
         btn_help: "Help", 
         btn_theme: "Toggle", 
         btn_lang_label: "English / العربية", 
@@ -2654,7 +3256,13 @@
         other_district_placeholder: "Enter district name",
         search_placeholder: "Search for school...",
         search_placeholder_district: "Search for district...",
-        no_results: "No results found"
+        no_results: "No results found",
+        location_hint: "Location must be set before submitting data.",
+        btn_close_help: "Close",
+        form_aria_label: "Location Form",
+        lang_toggle_title: "Toggle Language",
+        theme_toggle_title: "Toggle Theme",
+        coords_title: "Coordinates will be displayed here after setting location"
       }
     };
 
@@ -2685,8 +3293,33 @@
 
     const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyYYXcnfLBhM4fbV0ofXSOQS3D7TR1Xaft8sCha7Qrl2ShIh6sk2NmyLoX-CNGJlkRuBw/exec";
 
+    // دالة مساعدة لعمل fetch مع وقت مهلة (Timeout) لتحسين زمن التحميل
+    async function fetchWithTimeout(resource, options = {}) {
+      const { timeout = 10000 } = options; // مهلة افتراضية 10 ثوانٍ
+      
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeout);
+      
+      const response = await fetch(resource, {
+        ...options,
+        signal: controller.signal
+      });
+      clearTimeout(id);
+      
+      return response;
+    }
+
     let schoolsBilingual = [];
     let districtsBilingual = [];
+
+    // محاولة تحميل الكاش فوراً قبل أي عملية أخرى لضمان سرعة ظهور البيانات
+    try {
+      const cache = JSON.parse(localStorage.getItem("bilingual_cache") || "{}");
+      if (Array.isArray(cache.schools) && Array.isArray(cache.districts)) {
+        schoolsBilingual = cache.schools;
+        districtsBilingual = cache.districts;
+      }
+    } catch(e) { console.warn("Cache load failed", e); }
 
     const FALLBACK_SCHOOLS = [
       { ar: "ابتدائية العلا الأولى", en: "AlUla Elementary 1" },
@@ -2976,53 +3609,20 @@
 
     function initSearchableSelects() {
       const S = STRINGS[currentLang];
-      
-      const schoolSelect = document.getElementById('schoolName');
-      const districtSelect = document.getElementById('district');
-      
-      if (schoolSelect && !schoolSearchable) {
-        schoolSearchable = new SearchableSelect(schoolSelect, {
-          searchPlaceholder: S.search_placeholder || 'ابحث عن المدرسة...',
-          noResultsText: S.no_results || 'لا توجد نتائج'
-        });
-      }
-      
-      if (districtSelect && !districtSearchable) {
-        districtSearchable = new SearchableSelect(districtSelect, {
-          searchPlaceholder: S.search_placeholder_district || 'ابحث عن الحي...',
-          noResultsText: S.no_results || 'لا توجد نتائج'
-        });
-      }
+      // لا يلزم تهيئة Radio Buttons الآن
     }
 
     function refreshSearchableSelects() {
-      if (schoolSearchable) schoolSearchable.refresh();
-      if (districtSearchable) districtSearchable.refresh();
+      // لا يلزم تحديث
     }
 
     function updateSearchableSelectsLang() {
       const S = STRINGS[currentLang];
-      if (schoolSearchable) {
-        schoolSearchable.updateConfig({
-          searchPlaceholder: S.search_placeholder || 'ابحث عن المدرسة...',
-          noResultsText: S.no_results || 'لا توجد نتائج'
-        });
-        schoolSearchable.refresh();
-      }
-      if (districtSearchable) {
-        districtSearchable.updateConfig({
-          searchPlaceholder: S.search_placeholder_district || 'ابحث عن الحي...',
-          noResultsText: S.no_results || 'لا توجد نتائج'
-        });
-        districtSearchable.refresh();
-      }
+      
+      // تحديث القوائم الأصلية باللغة الجديدة
+      updateSchoolsSelect(currentLang);
+      updateDistricts(currentLang);
     }
-
-    function resetSearchableSelects() {
-      if (schoolSearchable) schoolSearchable.reset();
-      if (districtSearchable) districtSearchable.reset();
-    }
-    // ===== نهاية نظام القوائم المنسدلة =====
 
     function updateSchoolsSelect(lang){
       const sel = document.getElementById("schoolName");
@@ -3047,31 +3647,29 @@
 
       sel.innerHTML = options.join("");
       if (names.includes(prev)) sel.value = prev;
-      
-      // تحديث القائمة القابلة للبحث
-      if (schoolSearchable) schoolSearchable.refresh();
     }
 
     function updateDistricts(lang){
       const sel = document.getElementById("district");
       const prev = sel.value;
       const opts = (lang==='ar')
-        ? [{code:"", label:"اختر الحي", disabled:true}].concat(districtsBilingual.map(d => ({code:d.code, label:d.ar||d.code}))).concat([{code:"other", label:"أخرى (حدد اسم الحي)"}])
+        ? [{code:"", label:"اختر الحي", disabled:true}].concat(districtsBilingual.map(d => ({code:d.code, label:d.ar||d.code}))).concat([{code:"other", label:"أخرى (اكتب اسم الحي)"}])
         : [{code:"", label:"Select district", disabled:true}].concat(districtsBilingual.map(d => ({code:d.code, label:d.en||d.code}))).concat([{code:"other", label:"Other (specify)"}]);
       sel.innerHTML = opts.map(o => {
         const attrs = [`value="${o.code}"`, o.disabled ? "disabled selected" : ""].join(" ").trim();
         return `<option ${attrs}>${o.label}</option>`;
       }).join("");
       if (opts.some(o => o.code === prev)) sel.value = prev;
-      
-      // تحديث القائمة القابلة للبحث
-      if (districtSearchable) districtSearchable.refresh();
     }
 
     async function fetchBilingualSchools(){
       if (!GAS_ENDPOINT || GAS_ENDPOINT.includes("PUT_YOUR_GAS_WEBAPP_URL_HERE")) return [];
       try {
-        const res = await fetch(GAS_ENDPOINT, { method:"POST", body: JSON.stringify({ action:"list_schools_bilingual" }) });
+        const res = await fetchWithTimeout(GAS_ENDPOINT, { 
+          method:"POST", 
+          body: JSON.stringify({ action:"list_schools_bilingual" }),
+          timeout: 8000 // 8 ثوانٍ كحد أقصى لجلب المدارس
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data?.ok || !Array.isArray(data.schools)) throw new Error("Invalid schools payload");
@@ -3085,7 +3683,11 @@
     async function fetchBilingualDistricts(){
       if (!GAS_ENDPOINT || GAS_ENDPOINT.includes("PUT_YOUR_GAS_WEBAPP_URL_HERE")) return [];
       try {
-        const res = await fetch(GAS_ENDPOINT, { method:"POST", body: JSON.stringify({ action:"list_districts_bilingual" }) });
+        const res = await fetchWithTimeout(GAS_ENDPOINT, { 
+          method:"POST", 
+          body: JSON.stringify({ action:"list_districts_bilingual" }),
+          timeout: 8000 // 8 ثوانٍ كحد أقصى لجلب الأحياء
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data?.ok || !Array.isArray(data.districts)) throw new Error("Invalid districts payload");
@@ -3113,11 +3715,6 @@
         }
         updateSchoolsSelect(currentLang);
         updateDistricts(currentLang);
-        if (hint){ 
-          const ic = hint.querySelector('i')?.outerHTML||''; 
-          const count = (schoolsBilingual?.length||0) + (districtsBilingual?.length||0); 
-          hint.innerHTML = `${ic} ${S.load_ok(count)}`; 
-        }
       }catch(e){
         console.error(e);
         if (hint){ 
@@ -3194,7 +3791,7 @@
         if(el) el.placeholder=txt; 
       };
       
-      setPH('studentName',lang==='ar'?'مثال: محمد أحمد':'e.g., Mohammed Ahmed');
+      setPH('studentName',lang==='ar'?'مثال: محمد أحمد علي حسن':'e.g., Mohammed Ahmed Ali Hassan');
       setPH('coords', S.coords_placeholder);
       
       const contact=document.getElementById('contactNumber'); 
@@ -3209,7 +3806,8 @@
       const langBtn=document.getElementById('langToggle'); 
       if(langBtn){ 
         const ic=langBtn.querySelector('i')?.outerHTML||'<i class="fas fa-globe"></i>'; 
-        langBtn.innerHTML = ic + ' ' + `<span id="btnLangText">${S.btn_lang_label}</span>`; 
+        const langText = lang==='ar' ? 'العربية' : 'English';
+        langBtn.innerHTML = ic + ' ' + `<span id="langBtnText">${langText}</span>`; 
       }
 
       // تحديث أزرار التحكم
@@ -3230,6 +3828,28 @@
       
       const langBtnEl = document.getElementById('langToggle'); 
       if(langBtnEl){ langBtnEl.setAttribute('aria-label', S.btn_lang_label); }
+
+      const closeHelpBtn = document.getElementById('closeHelp');
+      if(closeHelpBtn){ closeHelpBtn.setAttribute('aria-label', S.btn_close_help); }
+
+      // تحديث title للعناصر الرئيسية
+      const cardSection = document.querySelector('.card');
+      if(cardSection){ cardSection.setAttribute('aria-label', S.form_aria_label); }
+
+      const langToggleBtn = document.getElementById('langToggle');
+      if(langToggleBtn){ 
+        langToggleBtn.setAttribute('title', S.lang_toggle_title);
+        langToggleBtn.setAttribute('aria-label', S.btn_lang_label);
+      }
+
+      const themeToggleBtn = document.getElementById('themeToggle');
+      if(themeToggleBtn){ 
+        themeToggleBtn.setAttribute('title', S.theme_toggle_title);
+        themeToggleBtn.setAttribute('aria-label', S.btn_theme);
+      }
+
+      const coordsInput = document.getElementById('coords');
+      if(coordsInput){ coordsInput.setAttribute('title', S.coords_title); }
 
       // تحديث نافذة النجاح
       const successTitle = document.getElementById('successTitle');
@@ -3267,22 +3887,28 @@
         otherDistrictInput.placeholder = S.other_district_placeholder;
       }
 
+      // تحديث حقول البحث
+      const schoolSearchInput = document.getElementById('schoolSearch');
+      if(schoolSearchInput) {
+        schoolSearchInput.placeholder = S.search_placeholder;
+      }
+
+      const districtSearchInput = document.getElementById('districtSearch');
+      if(districtSearchInput) {
+        districtSearchInput.placeholder = S.search_placeholder_district;
+      }
+
+      // تحديث تلميحات الحقول
+      const locationHint = document.getElementById('locationHint');
+      if(locationHint) {
+        const ic = locationHint.querySelector('i')?.outerHTML || '';
+        locationHint.innerHTML = `${ic} ${S.location_hint}`;
+      }
+
       // تحديث الفوتر
       const fr = document.getElementById('footerRights'); 
       if(fr){ fr.textContent = S.footer_rights; }
       
-      const mapTxt = document.getElementById('footerMapTxt');
-      if(mapTxt){ mapTxt.textContent = (lang === 'ar' ? 'الموقع' : 'Map'); }
-      
-      const waTxt = document.getElementById('footerWhatsTxt');
-      if(waTxt){ waTxt.textContent = (lang === 'ar' ? 'واتساب' : 'WhatsApp'); }
-
-      const emailTxt = document.getElementById('footerEmailTxt');
-      if(emailTxt){ emailTxt.textContent = (lang === 'ar' ? 'البريد الإلكتروني' : 'Email'); }
-      
-      const phoneTxt = document.getElementById('footerPhoneTxt');
-      if(phoneTxt){ phoneTxt.textContent = (lang === 'ar' ? 'الهاتف' : 'Phone'); }
-
       updateGradeLevels(lang);
       updateSchoolsSelect(lang);
       updateDistricts(lang);
@@ -3331,7 +3957,11 @@
       // التحقق من أن الاسم يحتوي على حروف عربية أو إنجليزية فقط ومسافات
       const cleaned = name.trim();
       if(cleaned.length < 3) return false;
-      return /^[\u0600-\u06FFa-zA-Z\s]+$/.test(cleaned);
+      if(!/^[\u0600-\u06FFa-zA-Z\s]+$/.test(cleaned)) return false;
+      
+      // التأكد من إدخال 4 أسماء على الأقل (الاسم الرباعي)
+      const parts = cleaned.split(/\s+/).filter(p => p.length > 0);
+      return parts.length >= 4;
     }
 
     // دوال التحقق من كل حقل
@@ -3474,6 +4104,14 @@
       if (card) card.classList.add("hidden");
 
       overlay.classList.add("visible");
+    }
+
+    // إغلاق نافذة الشكر وإظهار النموذج
+    function closeSuccessOverlay(){
+      const overlay = document.getElementById("successOverlay");
+      if(overlay) overlay.classList.remove("visible");
+      const card = document.querySelector(".card");
+      if(card) card.classList.remove("hidden");
     }
 
     let lastLat=null, lastLng=null;
@@ -3814,8 +4452,9 @@
       showToastLikeStatus(S.reset_done, "info");
       setTimeout(()=>showToastLikeStatus(S.status_fill_required, "info"),2000);
       
-      // إعادة تعيين القوائم القابلة للبحث
-      resetSearchableSelects();
+      // إعادة تعيين القوائم
+      document.getElementById("schoolName").value = "";
+      document.getElementById("district").value = "";
     }
 
     document.addEventListener("DOMContentLoaded", ()=>{
@@ -3836,10 +4475,14 @@
 
       setLang(localStorage.getItem("lang")||"ar");
       updateGradeLevels(currentLang);
-      ensureDataLoaded().then(() => {
-        // تهيئة القوائم القابلة للبحث بعد تحميل البيانات
-        initSearchableSelects();
-      });
+      
+      // تهيئة القوائم بالبيانات المتاحة فوراً (كاش أو افتراضية) لتسريع تحميل النموذج
+      updateSchoolsSelect(currentLang);
+      updateDistricts(currentLang);
+      initSearchableSelects();
+
+      // تحديث البيانات من السيرفر في الخلفية
+      ensureDataLoaded();
 
       document.getElementById("locateBtn").addEventListener("click", locateUserNoMap);
       document.getElementById("saveBtn").addEventListener("click", saveRecord);
@@ -3861,23 +4504,63 @@
       });
 
       document.getElementById("langToggle").addEventListener("click", ()=>toggleLang());
-      
+
+      // ===== حقول البحث للمدرسة والحي =====
+      const schoolSearch = document.getElementById("schoolSearch");
+      const schoolSelect = document.getElementById("schoolName");
+      const districtSearch = document.getElementById("districtSearch");
+      const districtSelect = document.getElementById("district");
+
+      // دالة تصفية الخيارات
+      function filterSelectOptions(searchInput, select) {
+        if (!searchInput || !select) return;
+        
+        searchInput.addEventListener('input', (e) => {
+          const searchTerm = e.target.value.toLowerCase();
+          const options = select.querySelectorAll('option');
+          
+          options.forEach(option => {
+            const text = option.textContent.toLowerCase();
+            const isMatch = text.includes(searchTerm) || option.disabled;
+            option.style.display = isMatch ? '' : 'none';
+          });
+        });
+
+        // مسح البحث عند تغيير التحديد
+        select.addEventListener('change', () => {
+          searchInput.value = '';
+          const options = select.querySelectorAll('option');
+          options.forEach(option => {
+            option.style.display = '';
+          });
+        });
+      }
+
+      // تطبيق البحث على كلا الحقلين
+      filterSelectOptions(schoolSearch, schoolSelect);
+      filterSelectOptions(districtSearch, districtSelect);
+
+      // تهيئة أزرار الإغلاق لرسالة الشكر
       const newBtn = document.getElementById("newRecord");
       if(newBtn){
         newBtn.addEventListener("click", ()=>{
-          document.getElementById("successOverlay").classList.remove("visible");
-          const card = document.querySelector(".card");
-          if(card) card.classList.remove("hidden");
+          closeSuccessOverlay();
           resetForm();
         });
       }
       
       const closeBtn = document.getElementById("closeSuccess");
       if(closeBtn){
-        closeBtn.addEventListener("click", ()=>{
-          document.getElementById("successOverlay").classList.remove("visible");
-          const card = document.querySelector(".card");
-          if(card) card.classList.remove("hidden");
+        closeBtn.addEventListener("click", closeSuccessOverlay);
+      }
+
+      // إغلاق الرسالة عند الضغط خارج الصندوق
+      const successOverlay = document.getElementById("successOverlay");
+      if(successOverlay){
+        successOverlay.addEventListener('click', (e)=>{
+          if(e.target === successOverlay){
+            closeSuccessOverlay();
+          }
         });
       }
 
@@ -3909,7 +4592,6 @@
         tab_howto: "طريقة الاستخدام",
         tab_faq: "الأسئلة الشائعة",
         tab_tips: "نصائح",
-        contact: "للتواصل",
         howto: [
           "أدخل اسم الطالب/ـة والمرحلة الدراسية بشكل صحيح.",
           "أدخل رقم التواصل (10 أرقام تبدأ بـ 05).",
@@ -3923,7 +4605,7 @@
           { q: "لا تظهر المدارس أو الأحياء في القائمة", a: "قد يكون هناك مشكلة في الاتصال. في هذه الحالة، اختر خيار <strong>أخرى</strong> وأدخل البيانات يدويًا." },
           { q: "لا أجد مدرستي أو حيي بالقائمة", a: "لا مشكلة! اختر خيار <strong>أخرى</strong> في القائمة المنسدلة وأدخل الاسم يدويًا." },
           { q: "لا أستطيع تحديد موقعي", a: "تأكد من: <strong>1)</strong> تفعيل خدمة الموقع على جهازك <strong>2)</strong> السماح للموقع بالوصول لموقعك <strong>3)</strong> أن لديك اتصال إنترنت" },
-          { q: "ظهرت رسالة خطأ في رقم الجوال", a: "رقم الجوال يجب أن يبدأ بـ <strong>05</strong> ويتكون من <strong>10 أرقام</strong> فقط. مثال: 0501234567" }
+          { q: "ظهرت رسالة خطأ في رقم الجوال", a: "رقم الجوال يجب أن يبدأ بـ <strong>05</strong> ويتكون من <strong>10 أرقام</strong> فقط" }
         ],
         tips: [
           "استخدم اسمًا كاملاً واضحًا حتى يتم التعرف عليك بسهولة",
@@ -3932,17 +4614,13 @@
           "إذا كان لديك اتصال ضعيف، حاول من جديد في مكان به إشارة أقوى",
           "يمكنك إعادة تعيين النموذج بالضغط على زر (إعادة تعيين) وملء البيانات من جديد"
         ],
-        tips_title: "نصائح مهمة",
-        contact_email: "بريد إلكتروني",
-        contact_phone: "هاتف",
-        contact_whatsapp: "واتساب"
+        tips_title: "نصائح مهمة"
       },
       en: {
         title: "How to Use",
         tab_howto: "How-To",
         tab_faq: "FAQ",
         tab_tips: "Tips & Tricks",
-        contact: "Contact",
         howto: [
           "Enter the student name and grade level correctly.",
           "Enter the phone number (10 digits starting with 05).",
@@ -3956,7 +4634,7 @@
           { q: "Schools or districts are not showing in the list", a: "There might be a connection issue. You can choose <strong>Other</strong> and enter the data manually." },
           { q: "I can't find my school or district", a: "No problem! Choose <strong>Other</strong> in the dropdown and enter the name manually." },
           { q: "I can't set my location", a: "Make sure: <strong>1)</strong> Location service is enabled on your device <strong>2)</strong> You've allowed the app to access your location <strong>3)</strong> You have internet connection" },
-          { q: "I got an error message about the phone number", a: "Phone number must start with <strong>05</strong> and have exactly <strong>10 digits</strong>. Example: 0501234567" }
+          { q: "I got an error message about the phone number", a: "Phone number must start with <strong>05</strong> and have exactly <strong>10 digits</strong>" }
         ],
         tips: [
           "Use a clear and complete name so you can be easily identified",
@@ -3965,10 +4643,7 @@
           "If you have weak connection, try again in an area with stronger signal",
           "You can reset the form using the (Reset) button and fill it again from scratch"
         ],
-        tips_title: "Important Tips",
-        contact_email: "Email",
-        contact_phone: "Phone",
-        contact_whatsapp: "WhatsApp"
+        tips_title: "Important Tips"
       }
     };
 
@@ -4011,18 +4686,6 @@
         tips.innerHTML = '<div class="help-tips"><div class="help-tips-title"><i class="fas fa-lightbulb"></i> ' + t('tips_title') + '</div><ul>' + 
           dict.tips.map(tip => '<li>' + tip + '</li>').join('') + 
           '</ul></div>';
-      }
-      
-      // تحديث معلومات التواصل
-      const contact = document.getElementById('helpContact');
-      if (contact){
-        contact.innerHTML = 
-          '<a href="mailto:albalawiaa@seitco.com.sa" title="' + t('contact_email') + '">' +
-          '<i class="fas fa-envelope"></i> ' + t('contact_email') + '</a>' +
-          '<a href="tel:+966550463371" title="' + t('contact_phone') + '">' +
-          '<i class="fas fa-phone"></i> ' + t('contact_phone') + '</a>' +
-          '<a href="https://wa.me/966550463371" target="_blank" title="' + t('contact_whatsapp') + '">' +
-          '<i class="fab fa-whatsapp"></i> ' + t('contact_whatsapp') + '</a>';
       }
     }
 

@@ -557,7 +557,11 @@
       font-family: 'Tajawal', sans-serif;
       background: #fffdf9;
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
+          /* جعل نصوص الخيارات في القوائم المنسدلة Bold */
+          select, select option {
+            font-weight: 700 !important;
+          }
       box-shadow: inset 0 2px 4px rgba(245, 158, 11, 0.05);
     }
     
@@ -2878,7 +2882,7 @@
         <div class="section-title-wrap">
           <h2 class="section-title">
             <i class="fas fa-user-graduate"></i>
-            <span id="formTitle">نموذج إدخال بيانات</span>
+            <span id="formTitle">نموذج إدخال البيانات</span>
           </h2>
           <p class="section-subtitle" id="formSubtitle">يرجى تعبئة البيانات ثم تحديد الموقع قبل الإرسال</p>
         </div>
@@ -3144,7 +3148,7 @@
     const STRINGS = {
       ar: { 
         app_title: "تحديد موقع الطالب/ ـة", 
-        section_student_info: "نموذج إدخال بيانات", 
+        section_student_info: "نموذج إدخال البيانات", 
         section_student_subtitle: "يرجى تعبئة البيانات ثم تحديد الموقع قبل الإرسال",
         studentName_label: "اسم الطالب/ ـة", 
         gradeLevel_label: "المرحلة الدراسية",
@@ -3211,7 +3215,7 @@
       },
       en: { 
         app_title: "Student Location", 
-        section_student_info: "Student Information", 
+        section_student_info: "Data Entry Form", 
         section_student_subtitle: "Please fill the fields then capture location before submitting",
         studentName_label: "Student Name", 
         gradeLevel_label: "Grade Level",
